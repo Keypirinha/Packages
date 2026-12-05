@@ -12,9 +12,10 @@ import urllib.parse
 class GoogleTranslate(kp.Plugin):
     """Suggest translations using Google Translate online service"""
 
-    API_URL = "https://translate.google.com/translate_a/single"
+    # Previous endpoint: https://translate.google.com/translate_a/single
+    API_URL = "https://clients5.google.com/translate_a/single"
     API_QUERY = (
-        ("client", "gtx"), # gtx, t
+        ("client", "dict-chrome-ex"), # dict-chrome-ex, p, gtx, t
         ("hl", "en"),
         ("sl", "LANGIN"), # placeholder
         ("ssel", 0),
@@ -25,7 +26,11 @@ class GoogleTranslate(kp.Plugin):
         ("oe", "UTF-8"),
         ("otf", 1),
         ("dt", "at")) # bd, ex, ld, md, qca, rw, rm, ss, t, at
-    API_USER_AGENT = "Mozilla/5.0"
+    API_USER_AGENT = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/128.0.0.0 Safari/537.36"
+    )
     BROWSE_URL = "https://translate.google.com/#{lang_in}/{lang_out}/{terms}"
 
     ITEMCAT_TRANSLATE = kp.ItemCategory.USER_BASE + 1
